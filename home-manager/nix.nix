@@ -1,6 +1,8 @@
 {
   config,
+  inputs,
   pkgs,
+  private,
   ...
 }: {
   nixpkgs.config.allowUnfree = true;
@@ -18,4 +20,14 @@
     nil
     alejandra
   ];
+
+  # SOPS
+  imports = [inputs.sops-nix.homeManagerModules.sops];
+  sops = {
+    defaultSopsFile = "${builtins.toString private}/secrets.yaml";
+    age.sshKeyFile = "${config.home.homeDirectory}/.ssh/id_ed25519";
+
+    # Testing, should be readable by user in ~/.config/sops-nix/secrets/my_example_secret
+    secrets.my_example_secret = {};
+  };
 }

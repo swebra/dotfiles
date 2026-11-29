@@ -13,8 +13,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Personal private repo
-    private.url = "git+ssh://git@github.com/swebra/dotfiles-private?ref=main&shallow=1";
+    # Secrets, personal private repo
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    private = {
+      url = "git+ssh://git@github.com/swebra/dotfiles-private?ref=main&shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Apps not available in nixpkgs
     nix-vscode-extensions = {

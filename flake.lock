@@ -127,11 +127,16 @@
       }
     },
     "private": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1776092984,
-        "narHash": "sha256-THP//0zIWUkEfOgQp4yDnz4loiVU2q2eZqhwGHn93NE=",
+        "lastModified": 1795979122,
+        "narHash": "sha256-QOe5GpxMIc1T8qkDbEwe369IBX74kGfD0pGDkQRx1v8=",
         "ref": "main",
-        "rev": "ed1eb3a2f8405669c12a030363a3478d927662b4",
+        "rev": "7c1c0863ca1bff6a8e8a1b5373ee1e22025ffba8",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/swebra/dotfiles-private"
@@ -152,7 +157,28 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "private": "private",
+        "sops-nix": "sops-nix",
         "zen-browser": "zen-browser"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795471345,
+        "narHash": "sha256-2p8/wnENYHU2Z79Ir/rpq+V1sMI9mSD6xGAlvlbVBUY=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "d5abe5e53200ad48254e8e6bd95e6cef94e66577",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
       }
     },
     "zen-browser": {
