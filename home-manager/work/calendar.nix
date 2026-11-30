@@ -1,14 +1,19 @@
 {
+  config,
   lib,
   pkgs,
+  private,
   ...
 }: {
-  # MANUAL SETUP: Google calendar API client token is manually set (TODO: secret management)
-  # Stored in `.local/share/gcalcli`
-
   home.packages = [
     pkgs.gcalcli
   ];
+
+  sops.secrets.gcalcli-oauth = {
+    format = "binary";
+    sopsFile = "${builtins.toString private}/binary/gcalcli-oauth";
+    path = "${config.xdg.dataHome}/gcalcli/oauth";
+  };
 
   systemd.user = let
     serviceName = "calendar-remind";
@@ -21,9 +26,12 @@
       ./calendar-remind.py;
   in {
     services.${serviceName} = {
-      # Can't target network-online from a user service
-      # https://unix.stackexchange.com/a/669271
-      Unit.Description = "Show notifications for upcoming calendar events";
+      Unit = {
+        Description = "Show notifications for upcoming calendar events";
+        # Can't target network-online from a user service
+        # https://unix.stackexchange.com/a/669271
+        After = ["sops-nix.service"];
+      };
       Install.WantedBy = ["graphical-session.target"];
       Service = {
         Type = "oneshot";

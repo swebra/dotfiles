@@ -133,10 +133,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1795979122,
-        "narHash": "sha256-QOe5GpxMIc1T8qkDbEwe369IBX74kGfD0pGDkQRx1v8=",
+        "lastModified": 1796007403,
+        "narHash": "sha256-qYE7eYpk5u8hCSWQtKm/jPO9QDVT0OB3kog+hYooAkk=",
         "ref": "main",
-        "rev": "7c1c0863ca1bff6a8e8a1b5373ee1e22025ffba8",
+        "rev": "d4b1dad4fb6a844aaeffb306f01142f564b0e65b",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/swebra/dotfiles-private"
