@@ -55,3 +55,8 @@ hl.bind("XF86MonBrightnessDown", noctalia("brightness-down"), locked_repeating)
 
 hl.bind("XF86PowerOff", noctalia("panel-toggle session")) -- power button
 hl.bind(mod .. "escape", noctalia("session lock"))
+
+-- Management
+hl.bind(mod .. "SHIFT + I",
+    hl.dsp.exec_cmd(
+        "hyprctl activewindow | wl-copy && noctalia msg notification-show 'Window Info Copied' 'Active window info copied to clipboard'"))
