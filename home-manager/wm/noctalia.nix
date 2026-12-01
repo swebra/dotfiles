@@ -12,7 +12,9 @@
     };
   };
 
-  config = {
+  config = let
+    bookmarks_data_loc = "noctalia/bookmarks.json";
+  in {
     # TODO: Use built-in home-manager configuration when it's available
 
     # See .local/state/noctalia/config.toml for the GUI config reference
@@ -234,8 +236,37 @@
       };
 
       # Plugins
-      plugins.enabled = ["noctalia/screen_recorder"];
-      plugin_settings."noctalia/screen_recorder".directory = "~/Videos";
+      plugins.enabled = ["noctalia/screen_recorder" "dunarand/bookmarks"];
+      plugin_settings = {
+        "noctalia/screen_recorder".directory = "~/Videos";
+        "dunarand/bookmarks".data_path = "${config.xdg.configHome}/${bookmarks_data_loc}";
+      };
+      shell.launcher.providers."dunarand/bookmarks:provider".global = true;
     };
+
+    xdg.configFile.${bookmarks_data_loc}.text = let
+      location-glyphs = {
+        "Home" = "home";
+        "Downloads" = "download";
+        "Documents" = "file-text";
+        "Projects" = "hexagon";
+        "Music" = "music";
+        "Pictures" = "photo";
+        "Videos" = "video";
+        "Work" = "briefcase";
+      };
+    in
+      builtins.toJSON (lib.mapAttrsToList (label: glyph: {
+          inherit label;
+          inherit glyph;
+          cmd = "xdg-open ~/${
+            if label == "Home"
+            then ""
+            else label
+          }";
+          runInBackground = true;
+          type = "bookmark";
+        })
+        location-glyphs);
   };
 }
