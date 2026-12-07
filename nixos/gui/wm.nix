@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-unstable,
   inputs,
   ...
 }: {
@@ -21,8 +20,12 @@
     xwayland.enable = true;
   };
 
+  programs.noctalia = {
+    enable = true;
+    recommendedServices.enable = true;
+  };
+
   environment.systemPackages = [
-    pkgs-unstable.noctalia
     pkgs.wl-clipboard
     pkgs.gpu-screen-recorder # Used by noctalia-screenrecorder
   ];

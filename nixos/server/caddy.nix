@@ -45,7 +45,7 @@
           # Version has to be manually fetched: https://wiki.nixos.org/wiki/Caddy#Plug-ins
           "github.com/WeidiDeng/caddy-cloudflare-ip@v0.0.0-20231130002422-f53b62aa13cb"
         ];
-        hash = "sha256-eTh8u6PSpn9TOduj/qt8YtI/1L1qggoUN89hgc+DI2s=";
+        hash = "sha256-JCNopKXEyEw4Fqn9sV5QHQvvAr67nFEw/8p95M5RLgQ=";
       };
 
       email = private.personal.email;

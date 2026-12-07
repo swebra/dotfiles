@@ -4,7 +4,9 @@
   ...
 }: {
   /*
+  MANUAL UPDATE: Custom build
   - https://github.com/goweiwen/silverbullet-plus-flake/blob/main/flake.nix
+  - https://github.com/NixOS/nixpkgs/pull/594075
   */
   home.packages = let
     pname = "silverbullet";
@@ -15,25 +17,22 @@
       hash = "sha256-cg6PDGRxi+NNGX4CJGnBX+/wuSXJ/8vP3wboWjONd28=";
     };
 
-    extracted = pkgs.appimageTools.extractType2 {inherit pname version src;};
-
-    silverbullet = pkgs.appimageTools.wrapType2 {
+    silverbullet = pkgs.appimageTools.wrapType2 (finalAttrs: {
       inherit pname version src;
 
       extraInstallCommands = ''
-        install -Dm444 ${extracted}/silverbullet.desktop \
+        install -m 444 -D ${finalAttrs.contents}/silverbullet.desktop \
           $out/share/applications/${pname}.desktop
         substituteInPlace $out/share/applications/${pname}.desktop \
           --replace-fail 'Exec=AppRun' 'Exec=${pname}'
-        install -Dm444 ${extracted}/usr/share/icons/hicolor/512x512/apps/silverbullet.png \
-          $out/share/icons/hicolor/512x512/apps/silverbullet.png
+        cp -r ${finalAttrs.contents}/usr/share/icons $out/share/
       '';
 
       meta = {
         license = lib.licenses.unfree;
         mainProgram = pname;
       };
-    };
+    });
   in [
     silverbullet
   ];

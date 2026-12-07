@@ -22,13 +22,6 @@ in {
     package = pkgs.nextcloud35;
     home = nextcloudDir;
 
-    # Initialization
-    config = {
-      adminuser = private.server.nextcloud.adminUser;
-      # MANUAL SETUP: Initial admin password has to be manually set (TODO: secret management)
-      adminpassFile = "/etc/nextcloud/admin-pass";
-    };
-
     # DB
     config.dbtype = "pgsql";
     database.createLocally = true;

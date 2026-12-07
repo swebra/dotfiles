@@ -4,6 +4,7 @@
   ...
 }:
 /*
+MANUAL UPDATE: Custom build
 - https://github.com/timrogers/litra-rs
 - https://github.com/timrogers/litra-autotoggle
 - Based on https://github.com/NixOS/nixpkgs/pull/408988
