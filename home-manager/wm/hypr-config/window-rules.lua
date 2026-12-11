@@ -57,6 +57,7 @@ hl.window_rule({
 	match = { class = "^zoom$", title = "^annotate_toolbar$", xwayland = true },
 	float = true,
 	decorate = false,
+	no_initial_focus = true,
 })
 
 hl.window_rule({
