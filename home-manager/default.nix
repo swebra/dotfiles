@@ -20,6 +20,7 @@ in {
 
   config.${optionNamespace} = {
     nix.enable = true;
+    sops.enable = true;
     shell.enable = true;
   };
 }

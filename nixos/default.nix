@@ -18,5 +18,6 @@ in {
   config.${optionNamespace} = {
     system.enable = true;
     nix.enable = true;
+    sops.enable = true;
   };
 }
