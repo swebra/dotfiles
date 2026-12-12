@@ -66,10 +66,6 @@
         }
       '';
 
-      # MANUAL SETUP: Cloudflare API token is manually set (TODO: secret management)
-      # Contains `CF_API_TOKEN=my_token`
-      environmentFile = "/etc/caddy/caddy.env";
-
       virtualHosts =
         # Create a virtual host for each subdomain in myOS.server.caddy.subdomain
         lib.mapAttrs' (subdomain: config: {
@@ -89,5 +85,13 @@
           '';
         };
     };
+
+    # Secrets
+    sops.secrets."caddy-env" = {
+      sopsFile = config.myOS.serverSecretsFile;
+      owner = config.services.caddy.user;
+      group = config.services.caddy.group;
+    };
+    services.caddy.environmentFile = config.sops.secrets."caddy-env".path;
   };
 }
