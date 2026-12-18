@@ -1,0 +1,51 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "cli_default_open_behavior": "new_window",
+
+  // `ls ~/.local/share/zed/extensions/installed` to find official names
+  "auto_install_extensions": {
+    "bearded-icons": true,
+    "one-dark-pro": true,
+    "html": true, // default
+    "nix": true,
+  },
+
+  // Theming
+  "theme": "One Dark Pro",
+  "icon_theme": "Bearded Icons",
+  "terminal": {
+    "font_family": "MesloLGS Nerd Font",
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+
+  "languages": {
+    "Nix": {
+      "language_servers": ["nixd", "!nil"],
+      "format_on_save": "on",
+      "tab_size": 2,
+    },
+  },
+
+  "lsp": {
+    "nixd": {
+      "settings": {
+        "formatting": {
+          "command": ["alejandra", "--quiet", "--"],
+        },
+        "options": {
+          "home-manager": {
+            "expr": "(builtins.getFlake (builtins.getEnv \"NIXD_FLAKE\")).homeConfigurations.\"${builtins.getEnv \"USER\"}@${builtins.replaceStrings [\"\n\"] [\"\"] (builtins.readFile /etc/hostname)}\".options"
+          }
+        }
+      },
+    },
+  },
+}
