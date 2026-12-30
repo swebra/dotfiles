@@ -52,7 +52,9 @@
           capsule_group = [
             {
               id = "system_tray";
-              members = ["tray" "volume" "bluetooth" "network" "battery"];
+              members =
+                ["tray" "volume" "bluetooth" "network"]
+                ++ lib.optional config.myHome.wm.mobile "battery";
             }
             {
               id = "system_monitor";
