@@ -6,7 +6,7 @@
 
   Bunch of copied config to make the wireless adapter work.
   */
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_7_3;
   boot.extraModprobeConfig = ''
     options cfg80211 ieee80211_regdom=CA
   '';
